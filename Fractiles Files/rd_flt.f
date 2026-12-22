@@ -441,7 +441,7 @@ c     the max distance type (1 or 2) after the source type.
      1        iRefMag, iDepthModel, nfp, ii, ipt, nDownDip, insyn, iRecur,
      2        iflt, iflt0, iflt2, k, i, iCoor, isourceType, i_bValue, nb1,
      3        iRate, i1, iFM, nRupArea, nRupWidth, iThick, iThick1, nMoRate,
-     4        nRate, nMagRecur, n_bValue
+     4        nRate, nMagRecur, n_bValue, ivirt, nStrike
       real segwt(MAX_FLT,MAX_FLT), wt, al_segWt(MAX_FLT), minmag, magstep,
      1     magRecurWt(MAXPARAM), dipWt(MAX_WIDTH), bValueWt(MAXPARAM), minDepth,
      2     cumWt_segModel(MAX_FLT,MAX_SEGMOD), cumWt_param(MAX_FLT,MAX_WIDTH,MAXPARAM),
@@ -517,6 +517,20 @@ c         Read past name of this segment
             read (10,*) isourceType, attenType(iFlt), sampleStep, directflag, synflag
           endif
 
+c         Source types 9 and 10 (virtual finite ruptures) are types 3 and 2 with
+c         a strike distribution (and edge flags for type 10)
+          ivirt = 0
+          if ( isourceType .eq. 9 .or. isourceType .eq. 10 ) then
+            ivirt = isourceType
+            if ( version .ne. 45.4 ) then
+              write (*,'( 2x,''Flt file error: source types 9 and 10 need the 45.4 fault file format'')')
+              write (*,'( 2x,''From fault segment: '',a80)') fname
+              stop 99
+            endif
+            isourceType = 3
+            if ( ivirt .eq. 10 ) isourceType = 2
+          endif
+
 c         Source type 8 is a member of a clustered earthquake sequence. Its input
 c         is the same as source type 1. In out1, HAZ writes zeros in the members'
 c         blocks and the cluster's branch curves after the last member, one set
@@ -559,6 +573,16 @@ c         Check for grid source (w/o depth)
             read (10,*)  dip1, top
 c           Read past grid filename...
             read (10,*)
+          endif
+
+c         Read past the strikes (none if evenly spaced, nStrike < 0) and edges
+          if ( ivirt .gt. 0 ) then
+            read (10,*) nStrike
+            if ( nStrike .gt. 0 ) then
+              read (10,*)
+              read (10,*)
+            endif
+            if ( ivirt .eq. 10 ) read (10,*)
           endif
 
 c         Check for grid source (w/ depth)

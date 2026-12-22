@@ -7,8 +7,8 @@ reads, and the output it gives).
 - Every Fractiles case is run and its output compared, number by number, with
   Fractiles/Output.
 - Cluster_Test (a clustered sequence with two GMMs weighted 0.5 / 0.5 and no
-  other epistemic branch) and Source_Types_Test (one branch per source and one
-  GMM) are also checked against the exact answers, from the HAZ out1 and out3
+  other epistemic branch), Source_Types_Test and Virtual_Ruptures_Test (one
+  branch per source and one GMM) are also checked against the exact answers, from the HAZ out1 and out3
   files in Hazard/Output.
 - If HAZ_BIN is set to the HAZ executable, the Hazard cases are rerun and their
   out1 and out3 files compared with Hazard/Output, and the Fractiles inputs are
@@ -30,7 +30,7 @@ import pytest
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 TESTS = ["Reference_Test", "PEER_Verification_Test", "Cluster_Test", "Cluster_Geometries_Test",
-         "Cluster_InOut_Test", "Source_Types_Test"]
+         "Cluster_InOut_Test", "Source_Types_Test", "Virtual_Ruptures_Test"]
 
 FRACT_BIN = os.environ.get("FRACT_BIN", os.path.join(ROOT, "build", "Fractiles"))
 HAZ_BIN = os.environ.get("HAZ_BIN")
@@ -321,10 +321,11 @@ def test_cluster_inout_distribution(fractile_runs):
 
 
 @needs_fract
-def test_source_types_read_like_haz(fractile_runs):
-    """Source types 1, 6 and 7, one branch each and one GMM: every sample is HAZ's total."""
-    periods, uhs = read_fractiles(fractile_runs["Source_Types_Test"])
-    total = read_out3_totals(os.path.join(ROOT, "Source_Types_Test", "Hazard", "Output", "SourceTypes_Site1.out3"))[0]
+@pytest.mark.parametrize("test, case", [("Source_Types_Test", "SourceTypes"), ("Virtual_Ruptures_Test", "VirtRup")])
+def test_source_types_read_like_haz(fractile_runs, test, case):
+    """Source types 1, 6 and 7, and 9 and 10, one branch each and one GMM: every sample is HAZ's total."""
+    periods, _ = read_fractiles(fractile_runs[test])
+    total = read_out3_totals(os.path.join(ROOT, test, "Hazard", "Output", f"{case}_Site1.out3"))[0]
     per = periods[0]
     assert len(per["rows"]) == 99
     for p, row in per["rows"].items():

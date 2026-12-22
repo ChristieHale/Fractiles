@@ -1,0 +1,30 @@
+Source_VirtRup.txt
+45.4                        version of fault file
+30.0  40.0  -95.0  -85.0     min max lat long (grid sources only)
+1000.  1000.                 maxdist (types 1 and 2)
+Fractiles test: source types 9 and 10
+1  1                        nProb, nAttenType
+0.0  8  0  0                 period, max epsilon, dir flag, pcflag
+12
+0.001  0.01  0.05  0.1  0.15  0.2  0.3  0.4  0.5  0.7  1.0  1.5
+1                           Number of GM Models for Atten Type 1
+-102  0.0  0.0  1.0  0.0  0  -1  0.503442     jcalc, const1, const2, wt, SigVaradd, mixflag, j_sigma, fix_sigma (AB06 hard rock, fixed sigma)
+0                           psCorFlag
+3                           Number of deag mag values
+5  6  7
+4                           Number of deag dist values
+0  10  50  1000
+4                           Number of deag eps values
+-10.  0.  1.  10.
+4                           Number of deag dir values
+0.0  0.10  0.40  2.0
+0                           soil amp
+1                           nSites
+-90.000  35.000  2000.0  0.0  0.0  0.0  0.8  0   site (lon, lat, Vs30, Z1.0, Z1.5, Z2.5, Vrup, FABA)
+VirtRup_Site1.out1
+VirtRup_Site1.out2
+VirtRup_Site1.out3
+VirtRup_Site1.out4
+VirtRup_Site1.out5
+VirtRup_Site1.out6
+VirtRup_Site1.out7

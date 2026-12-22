@@ -1,0 +1,190 @@
+1                          iCoor (0=x,y 1=long,lat)
+4                          Number of fault systems
+01_Type9
+1.0                         Prob Activity
+1                           Number of seg models
+1.0                           wts for seg models
+1                           Number of segments
+1                             flags for seg model
+01_Type9
+9  1  1  1.0  0  0          source type, max dist type, atten type, sample step, dirflag, synflag
+1.0                         aleatory seg wt
+60  0.0                  dip, depth to top
+grid.dat
+3  1  0.6667  1.0                      nStrike, both dip directions
+0  45  120                strikes
+0.2  0.3  0.5                strike weights
+1                           Number of dip variations
+0.0                           dip variations
+1.0                           wt for dip variations
+1                           Number of b-values
+1.0                           b-values
+1.0                           wts for b-values
+1                           Number of activity rates
+1.0  0.01  1.0                b-value, act rate, wt
+0.0 1.0 0.0 0.0             wts for SR, AR, RI, MoRate branches
+0                           Number of slip rates
+0                           Number of rec int
+0                           Number of moment rates
+1                           Number of mag recur models
+1                             mag recur model (1 = exp)
+1.0                           wts for mag recur model
+0.0 0.0 0.0                   mpdf1, mpdf2, mpdf3
+1                           Number of crustal thicknesses
+15                          crustal thicknesses
+1.0                           wts for crustal thicknesses
+0  0.0  0.0  0.0            Depth pdf model and param
+1                           Number of Max Magnitudes
+6.5                           Mmax
+1.0                           Mmax weights
+5.5  0.1  2  3  1  1  0.0     magmin, magstep, hxStep, hzStep, nRupArea, nRupWidth, depthMin
+-4  1  0.0           rupArea coeff: a, b, sigma (log10)
+-2  0.5  0  0.0     rupWidth coeff
+1                           Number of fault mech models
+1.0                           wts for fault mech models
+1                           Number of fault mech
+0.0                           fault mech
+1.0                           wts for fault mech
+02_Type9_even
+1.0                         Prob Activity
+1                           Number of seg models
+1.0                           wts for seg models
+1                           Number of segments
+1                             flags for seg model
+02_Type9_even
+9  1  1  1.0  0  0          source type, max dist type, atten type, sample step, dirflag, synflag
+1.0                         aleatory seg wt
+60  0.0                  dip, depth to top
+grid.dat
+-4  1                      nStrike (negative: evenly spaced), both dip directions
+1                           Number of dip variations
+0.0                           dip variations
+1.0                           wt for dip variations
+1                           Number of b-values
+1.0                           b-values
+1.0                           wts for b-values
+1                           Number of activity rates
+1.0  0.01  1.0                b-value, act rate, wt
+0.0 1.0 0.0 0.0             wts for SR, AR, RI, MoRate branches
+0                           Number of slip rates
+0                           Number of rec int
+0                           Number of moment rates
+1                           Number of mag recur models
+1                             mag recur model (1 = exp)
+1.0                           wts for mag recur model
+0.0 0.0 0.0                   mpdf1, mpdf2, mpdf3
+1                           Number of crustal thicknesses
+15                          crustal thicknesses
+1.0                           wts for crustal thicknesses
+0  0.0  0.0  0.0            Depth pdf model and param
+1                           Number of Max Magnitudes
+6.5                           Mmax
+1.0                           Mmax weights
+5.5  0.1  2  3  1  1  0.0     magmin, magstep, hxStep, hzStep, nRupArea, nRupWidth, depthMin
+-4  1  0.0           rupArea coeff: a, b, sigma (log10)
+-2  0.5  0  0.0     rupWidth coeff
+1                           Number of fault mech models
+1.0                           wts for fault mech models
+1                           Number of fault mech
+0.0                           fault mech
+1.0                           wts for fault mech
+03_Type10
+1.0                         Prob Activity
+1                           Number of seg models
+1.0                           wts for seg models
+1                           Number of segments
+1                             flags for seg model
+03_Type10
+10  1  1  5.0  0  0          source type, max dist type, atten type, sample step, dirflag, synflag
+1.0                         aleatory seg wt
+90  0.0                  dip, depth to top
+5                           number of vertices
+-90.8000  34.7000
+-90.3000  34.7000
+-90.3000  35.1000
+-90.8000  35.1000
+-90.8000  34.7000
+2  0  0.6667  1.0                      nStrike, both dip directions
+30  120                strikes
+0.8  0.2                strike weights
+1 0 1 0                     edge flags (1 strict, 0 leaky)
+1                           Number of dip variations
+0.0                           dip variations
+1.0                           wt for dip variations
+1                           Number of b-values
+1.0                           b-values
+1.0                           wts for b-values
+1                           Number of activity rates
+1.0  0.01  1.0                b-value, act rate, wt
+0.0 1.0 0.0 0.0             wts for SR, AR, RI, MoRate branches
+0                           Number of slip rates
+0                           Number of rec int
+0                           Number of moment rates
+1                           Number of mag recur models
+1                             mag recur model (1 = exp)
+1.0                           wts for mag recur model
+0.0 0.0 0.0                   mpdf1, mpdf2, mpdf3
+1                           Number of crustal thicknesses
+15                          crustal thicknesses
+1.0                           wts for crustal thicknesses
+0  0.0  0.0  0.0            Depth pdf model and param
+1                           Number of Max Magnitudes
+6.5                           Mmax
+1.0                           Mmax weights
+5.5  0.1  2  3  1  1  0.0     magmin, magstep, hxStep, hzStep, nRupArea, nRupWidth, depthMin
+-4  1  0.0           rupArea coeff: a, b, sigma (log10)
+-2  0.5  0  0.0     rupWidth coeff
+1                           Number of fault mech models
+1.0                           wts for fault mech models
+1                           Number of fault mech
+0.0                           fault mech
+1.0                           wts for fault mech
+04_Type10_even
+1.0                         Prob Activity
+1                           Number of seg models
+1.0                           wts for seg models
+1                           Number of segments
+1                             flags for seg model
+04_Type10_even
+10  1  1  5.0  0  0          source type, max dist type, atten type, sample step, dirflag, synflag
+1.0                         aleatory seg wt
+90  0.0                  dip, depth to top
+5                           number of vertices
+-90.2000  35.4000
+-89.7000  35.4000
+-89.7000  35.7000
+-90.2000  35.7000
+-90.2000  35.4000
+-3  0                      nStrike (negative: evenly spaced), both dip directions
+0                     edge flags (1 strict, 0 leaky)
+1                           Number of dip variations
+0.0                           dip variations
+1.0                           wt for dip variations
+1                           Number of b-values
+1.0                           b-values
+1.0                           wts for b-values
+1                           Number of activity rates
+1.0  0.01  1.0                b-value, act rate, wt
+0.0 1.0 0.0 0.0             wts for SR, AR, RI, MoRate branches
+0                           Number of slip rates
+0                           Number of rec int
+0                           Number of moment rates
+1                           Number of mag recur models
+1                             mag recur model (1 = exp)
+1.0                           wts for mag recur model
+0.0 0.0 0.0                   mpdf1, mpdf2, mpdf3
+1                           Number of crustal thicknesses
+15                          crustal thicknesses
+1.0                           wts for crustal thicknesses
+0  0.0  0.0  0.0            Depth pdf model and param
+1                           Number of Max Magnitudes
+6.5                           Mmax
+1.0                           Mmax weights
+5.5  0.1  2  3  1  1  0.0     magmin, magstep, hxStep, hzStep, nRupArea, nRupWidth, depthMin
+-4  1  0.0           rupArea coeff: a, b, sigma (log10)
+-2  0.5  0  0.0     rupWidth coeff
+1                           Number of fault mech models
+1.0                           wts for fault mech models
+1                           Number of fault mech
+0.0                           fault mech
+1.0                           wts for fault mech

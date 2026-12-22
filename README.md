@@ -44,10 +44,18 @@ members, ordinary segments, both or nothing. For such a system the program
 draws a model, adds the cluster's curve for it (zero if it includes no
 member), and adds the ordinary segments it includes as usual.
 
+## Virtual ruptures (source types 9 and 10)
+
+They are read as source types 3 and 2, skipping the strike distribution and the
+type 10 edge flags. If the run uses HAZ's Gulf Coast (GCR) adjustment, the
+fractiles leave out the uncertainty between its models and regions; the mean
+includes it.
+
 ## Tests
 
 `Reference_Test`, `PEER_Verification_Test`, `Cluster_Test`,
-`Cluster_Geometries_Test`, `Cluster_InOut_Test` and `Source_Types_Test` each hold a Hazard case (HAZ inputs and outputs) and a
+`Cluster_Geometries_Test`, `Cluster_InOut_Test`, `Source_Types_Test` and
+`Virtual_Ruptures_Test` each hold a Hazard case (HAZ inputs and outputs) and a
 Fractiles case. From `scripts/`:
 
 ```
