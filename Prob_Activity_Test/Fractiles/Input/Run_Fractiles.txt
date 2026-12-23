@@ -1,0 +1,11 @@
+5431                        iseed
+10000                       nSample
+2                           nPer
+1  1.E-4                    nHazLevel, HazLevel
+Fract_ProbActivity.out
+1                           Period
+Run_ProbActivity.txt
+ProbActivity_Site1.out1
+2                           Period
+Run_ProbActivity.txt
+ProbActivity_Site1.out1

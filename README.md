@@ -29,6 +29,14 @@ last ground motion with non-zero hazard if the curve drops to zero first, or
 minus the lowest test ground motion if the curve is already below the hazard
 level there.
 
+## Probability of activity
+
+A source region (fault system) with a probability of activity below 1 is
+included in that share of the samples and left out of the others. HAZ
+multiplies the hazard in out1 by the probability, so the mean hazard is the
+same. Versions before December 2026 gave every sample the hazard multiplied by
+the probability, which left out this uncertainty.
+
 ## Clustered sequences (source type 8)
 
 A cluster member is read as source type 1. In out1, HAZ writes zeros in the
@@ -54,8 +62,8 @@ includes it.
 ## Tests
 
 `Reference_Test`, `PEER_Verification_Test`, `Cluster_Test`,
-`Cluster_Geometries_Test`, `Cluster_InOut_Test`, `Source_Types_Test` and
-`Virtual_Ruptures_Test` each hold a Hazard case (HAZ inputs and outputs) and a
+`Cluster_Geometries_Test`, `Cluster_InOut_Test`, `Source_Types_Test`,
+`Virtual_Ruptures_Test` and `Prob_Activity_Test` each hold a Hazard case (HAZ inputs and outputs) and a
 Fractiles case. From `scripts/`:
 
 ```

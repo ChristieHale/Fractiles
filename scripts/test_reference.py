@@ -8,8 +8,9 @@ reads, and the output it gives).
   Fractiles/Output.
 - Cluster_Test (a clustered sequence with two GMMs weighted 0.5 / 0.5 and no
   other epistemic branch), Source_Types_Test and Virtual_Ruptures_Test (one
-  branch per source and one GMM) are also checked against the exact answers, from the HAZ out1 and out3
-  files in Hazard/Output.
+  branch per source and one GMM), and Prob_Activity_Test (sources that are
+  active or not) are also checked against the exact answers, from the HAZ out1
+  and out3 files in Hazard/Output.
 - If HAZ_BIN is set to the HAZ executable, the Hazard cases are rerun and their
   out1 and out3 files compared with Hazard/Output, and the Fractiles inputs are
   checked to be copies of them. The PEER case takes a few minutes.
@@ -30,7 +31,7 @@ import pytest
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 TESTS = ["Reference_Test", "PEER_Verification_Test", "Cluster_Test", "Cluster_Geometries_Test",
-         "Cluster_InOut_Test", "Source_Types_Test", "Virtual_Ruptures_Test"]
+         "Cluster_InOut_Test", "Source_Types_Test", "Virtual_Ruptures_Test", "Prob_Activity_Test"]
 
 FRACT_BIN = os.environ.get("FRACT_BIN", os.path.join(ROOT, "build", "Fractiles"))
 HAZ_BIN = os.environ.get("HAZ_BIN")
@@ -317,6 +318,36 @@ def test_cluster_inout_distribution(fractile_runs):
     # Below the 'All Out' weight every fractile is zero
     for per in periods:
         assert all(np.all(per["rows"][p] == 0.0) for p in (0.01, 0.02, 0.03, 0.04))
+    check_exact_distribution(periods, outcomes, n_sample)
+
+
+@needs_fract
+def test_prob_activity_distribution(fractile_runs):
+    """A cluster (probability of activity 0.9), a fault with two rates (0.5) and
+    an always active fault: each sample includes or leaves out each source."""
+    periods, _ = read_fractiles(fractile_runs["Prob_Activity_Test"])
+    hazard = os.path.join(ROOT, "Prob_Activity_Test", "Hazard", "Output")
+    out1 = read_out1(os.path.join(hazard, "ProbActivity_Site1.out1"))
+    totals = read_out3_totals(os.path.join(hazard, "ProbActivity_Site1.out3"))
+    with open(os.path.join(fractiles_case("Prob_Activity_Test"), "Input", "Run_Fractiles.txt")) as f:
+        n_sample = int(f.read().splitlines()[1].split()[0])
+    assert len(periods) == 2 and all(len(per["rows"]) == 99 for per in periods)
+    outcomes = []
+    for iprob in (1, 2):
+        # Sources 1-3 are the cluster's members (zeros), 6 is the cluster
+        assert all(np.all(out1[k, 1, iprob] == 0.0) for k in (1, 2, 3))
+        cluster, fault, always = (out1[k, 1, iprob][:, 0] for k in (6, 4, 5))  # (GMM, branch, level)
+        curves, weights = [], []
+        for a, wa in enumerate(TC_GMM_WEIGHTS):
+            for c, wc in ((cluster[a, 0] / 0.9, 0.9), (0.0, 0.1)):
+                for f, wf in ((fault[a, 0] / 0.5, 0.5 * 0.3), (fault[a, 1] / 0.5, 0.5 * 0.7), (0.0, 0.5)):
+                    curves.append(always[a, 0] + c + f)
+                    weights.append(wa * wc * wf)
+        curves, weights = np.array(curves), np.array(weights)
+        assert len(curves) == 12
+        # The mean hazard is HAZ's
+        np.testing.assert_allclose((weights[:, None] * curves).sum(axis=0), totals[iprob - 1], rtol=1e-3)
+        outcomes.append((curves, weights))
     check_exact_distribution(periods, outcomes, n_sample)
 
 

@@ -19,7 +19,7 @@ c     compatible with Haz45.4 (and the 45.1 - 45.3 fault file formats)
      1        f_start(MAX_FLT), f_num(MAX_FLT), nSegModel(MAX_FLT), iAmp, iPC,
      2        faultflag(MAX_FLT,MAX_SEGMOD,MAX_SEG), iFract, nPer, jPer, iperc,
      3        PCflag(MAX_PROB)
-      real tempx, step, testInten(MAX_INTEN), probAct(MAX_FLT),
+      real pAct, tempx, step, testInten(MAX_INTEN), probAct(MAX_FLT),
      2     al_segwt(MAX_FLT), cumWt_segModel(MAX_FLT,MAX_SEGMOD), ran1,
      3     cumWt_param(MAX_FLT,MAX_WIDTH,MAXPARAM), x, perc(100,MAX_INTEN),
      4     cumWt_Width(MAX_FLT,MAX_WIDTH), cumWt_Ftype(MAX_FLT,MAXPARAM)
@@ -163,6 +163,14 @@ c         Sample the hazard from each geometrically independent source region (o
 c         (a source region may include multiple subsources)
           do iFlt0 = 1, nFlt0
 
+c           Probability of activity (epistemic): the source region is active or
+c           not in each sample. The hazard in out1 is multiplied by this
+c           probability, so it is divided by it when the region is active.
+            pAct = probAct(f_start(iFlt0))
+            if ( pAct .lt. 1. ) then
+              if ( ran1( iseed ) .ge. pAct ) goto 60
+            endif
+
 c           Select the seg model for this source region
             call GetRandom1 ( iseed, nSegModel(iFlt0), cumWt_segModel, iflt0, mcSegModel, MAX_FLT, 2 )
 
@@ -206,10 +214,10 @@ c             Standard Method
               if (PCflag(iPer) .eq. 0) then
                 Haz1(iSample,iInten) = Haz1(iSample,iInten)
      1                    + Haz(1,mcAtten(jAttenType),iFlt1,mcWidth,mcParam,mcFtype)
-     1                    * al_segwt(iflt1)
+     1                    * al_segwt(iflt1) / pAct
                 mean(iInten)=mean(iInten)
      1	 	          + Haz(1,mcAtten(jAttenType),iFlt1,mcWidth,mcParam,mcFtype)
-     1                    * al_segwt(iflt1)
+     1                    * al_segwt(iflt1) / pAct
 
 c             PC method
               else if (PCflag(iPer) .eq. 1) then
@@ -218,9 +226,9 @@ c             PC method
                   sum = sum + hermite(iPC)* Haz(iPC,mcAtten(jAttenType),iFlt1,mcWidth,mcParam,mcFtype)
                 enddo
                 Haz1(iSample,iInten) = Haz1(iSample,iInten)
-     1                    + sum * al_segwt(iflt1)
+     1                    + sum * al_segwt(iflt1) / pAct
                 mean(iInten)=mean(iInten)
-     1	 	                 + sum * al_segwt(iflt1)
+     1	 	                 + sum * al_segwt(iflt1) / pAct
               endif
 
   50          continue
@@ -229,6 +237,7 @@ c           end loop over faults in this flt system
             enddo
 
 c         end loop over flt systems
+  60        continue
           enddo
 
 c        end loop over number of monte carlo samples
